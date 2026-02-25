@@ -1,0 +1,36 @@
+{% extends "core/base.html" %}
+
+{% block title %}Todo-lista{% endblock %}
+
+{% block content %}
+
+<nav>
+  <a href="/?filter=all" {% if filter == "all" %}style="font-weight:bold"{% endif %}>Kaikki</a> |
+  <a href="/?filter=active" {% if filter == "active" %}style="font-weight:bold"{% endif %}>Kesken</a> |
+  <a href="/?filter=done" {% if filter == "done" %}style="font-weight:bold"{% endif %}>Valmiit</a>
+</nav>
+
+<form
+  method="post"
+  hx-post="{% url 'home' %}"
+  hx-target="#todo-list"
+  hx-swap="afterbegin"
+  hx-on::after-request="document.getElementById('empty-note')?.remove(); this.reset()"
+>
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Lisää</button>
+</form>
+
+{% if not todos %}
+  <p id="empty-note">Ei vielä tehtäviä.</p>
+{% endif %}
+
+<ul id="todo-list">
+  {% for todo in todos %}
+    {% include "core/_todo_item.html" with todo=todo %}
+  {% endfor %}
+</ul>
+
+
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "core/base.html" %}
+
+{% block title %}Vahvista poisto{% endblock %}
+
+{% block content %}
+<h2>Vahvista poisto</h2>
+<p>Poistetaanko tämä todo?</p>
+<p><strong>{{ todo.title }}</strong></p>
+
+<form method="post">
+  {% csrf_token %}
+  <button type="submit" style="border:1px solid #d33;">Kyllä, poista</button>
+  <a href="/">Peruuta</a>
+</form>
+{% endblock %}

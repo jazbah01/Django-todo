@@ -1,0 +1,58 @@
+{% load static %}
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Tehtävälista{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'core/styles.css' %}">
+
+    <!-- htmx -->
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+  </head>
+
+  <body>
+
+    <header>
+      <h1><a href="/" style="text-decoration:none;color:inherit;">Tehtävälista</a></h1>
+
+      <nav>
+        {% if user.is_authenticated %}
+          <span>Hei, {{ user.username }}</span> |
+
+          <a href="{% url 'password_change' %}">Vaihda salasana</a> |
+
+          <form method="post" action="{% url 'logout' %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="linklike">Kirjaudu ulos</button>
+          </form>
+
+        {% else %}
+          <a href="{% url 'login' %}">Kirjaudu</a> |
+          <a href="{% url 'signup' %}">Rekisteröidy</a>
+        {% endif %}
+      </nav>
+    </header>
+
+    {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}
+          <li>{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+
+    <!-- CSRF htmx:lle -->
+    <script>
+      document.body.addEventListener('htmx:configRequest', function(event) {
+        event.detail.headers['X-CSRFToken'] = '{{ csrf_token }}';
+      });
+    </script>
+
+  </body>
+</html>

@@ -1,0 +1,21 @@
+<li id="todo-{{ todo.id }}">
+    <form
+      method="post"
+      hx-post="{% url 'edit_todo' todo.id %}"
+      hx-target="closest li"
+      hx-swap="outerHTML"
+      style="display:inline;"
+    >
+      {% csrf_token %}
+      {{ form.title }}
+      <button type="submit">Tallenna</button>
+    </form>
+  
+    <button
+      type="button"
+      hx-get="{% url 'todo_item' todo.id %}"
+      hx-target="closest li"
+      hx-swap="outerHTML">
+      Peruuta
+    </button>
+  </li>

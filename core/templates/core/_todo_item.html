@@ -1,0 +1,32 @@
+<li id="todo-{{ todo.id }}">
+    {% if todo.completed %}
+      <s>{{ todo.title }}</s>
+    {% else %}
+      {{ todo.title }}
+    {% endif %}
+  
+    <button
+      type="button"
+      hx-get="{% url 'edit_todo' todo.id %}"
+      hx-target="closest li"
+      hx-swap="outerHTML">
+      Muokkaa
+    </button>
+  
+    <button
+      type="button"
+      hx-post="{% url 'toggle_todo' todo.id %}"
+      hx-target="closest li"
+      hx-swap="outerHTML">
+      {% if todo.completed %}Kesken{% else %}Valmis{% endif %}
+    </button>
+  
+    <button
+      type="button"
+      hx-post="{% url 'delete_todo' todo.id %}"
+      hx-confirm="Poistetaanko '{{ todo.title }}'?"
+      hx-target="closest li"
+      hx-swap="outerHTML">
+      Poista
+    </button>
+  </li>

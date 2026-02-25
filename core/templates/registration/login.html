@@ -1,0 +1,13 @@
+{% extends "core/base.html" %}
+{% block title %}Kirjaudu{% endblock %}
+
+{% block content %}
+<h2>Kirjaudu</h2>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Kirjaudu</button>
+</form>
+
+<p>Ei vielä tiliä? <a href="{% url 'signup' %}">Rekisteröidy</a></p>
+{% endblock %}
